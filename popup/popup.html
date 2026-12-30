@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Code & Email Extractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="header">
+      <div class="title-group">
+        <span class="icon">🔑</span>
+        <div>
+          <h1>Code Extractor</h1>
+          <p class="subtitle">one.google.com/ai-student</p>
+        </div>
+      </div>
+      <span id="status-pill" class="pill pill-waiting">Listening</span>
+    </header>
+
+    <div class="quick-actions">
+      <button id="btn-open-offer" class="btn btn-offer btn-block" title="https://one.google.com/ai-student">
+        🎓 Open Offer Page
+      </button>
+    </div>
+
+    <!-- Verification URL Card -->
+    <div id="code-card" class="card card-active hidden">
+      <div class="card-label">🔑 Verification URL:</div>
+      <div class="val-row">
+        <div id="code-text" class="code-text" title="Click to copy"></div>
+        <button id="btn-copy-code-popup" class="btn btn-sm btn-primary">📋 Copy URL</button>
+      </div>
+    </div>
+
+    <!-- Waiting State -->
+    <div id="waiting-card" class="card card-waiting">
+      <p class="waiting-title">⏳ Waiting for page data</p>
+      <p class="waiting-desc">
+        1. Open <b>one.google.com/ai-student</b><br>
+        2. Refresh the page (<kbd>F5</kbd>)<br>
+        3. The verification URL is extracted automatically.
+      </p>
+      <button id="btn-refresh-tab" class="btn btn-secondary">🔄 Refresh Active Tab</button>
+    </div>
+
+    <!-- History Section -->
+    <div class="history-section">
+      <div class="history-header">
+        <span>Extracted History</span>
+        <button id="btn-clear-history" class="btn-text">Clear</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="empty-history">No history yet.</div>
+      </div>
+    </div>
+
+    <div class="warning-banner">
+      ⚠️ Copy only — do NOT open the link!
+    </div>
+
+    <footer class="footer">
+      <span>Extracts full SheerID verification URL</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
